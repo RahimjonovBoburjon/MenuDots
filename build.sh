@@ -42,7 +42,7 @@ iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 # Executable: one slice per architecture, merged into a universal binary for a release.
 SLICES=()
 for arch in "${ARCHS[@]}"; do
-  echo "Compiling for $arch…"
+  echo "Compiling for ${arch}…"
   swiftc -O -swift-version 5 -target "$arch-apple-macos$MIN_MACOS" \
     Sources/*.swift -o "build/MenuDots-$arch"
   SLICES+=("build/MenuDots-$arch")

@@ -95,12 +95,12 @@ main() {
   if [[ ! -w "$dest" ]]; then dest="$HOME/Applications"; mkdir -p "$dest"; fi
 
   if pgrep -x "$NAME" >/dev/null; then
-    say "Quitting the running $NAME…"
+    say "Quitting the running ${NAME}…"
     pkill -x "$NAME" || true
     for _ in {1..25}; do pgrep -x "$NAME" >/dev/null || break; sleep 0.2; done
   fi
 
-  say "Installing to $dest…"
+  say "Installing to ${dest}…"
   rm -rf "${dest:?}/$NAME.app"
   ditto "$APP" "$dest/$NAME.app"
   xattr -dr com.apple.quarantine "$dest/$NAME.app" 2>/dev/null || true
